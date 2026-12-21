@@ -1,0 +1,80 @@
+
+Atatus PHP Agent installation script v1.18.4
+=========================================================
+
+Action: install: Fri Dec 18 10:58:31 AM UTC 2026
+
+OS Detected: linux
+
+PHP executable       : /usr/bin/php
+PHP version          : 8.3.22
+PHP thread safety    : no
+PHP extension_dir    : /usr/lib/php/20230831
+PHP config_scan dir  : /etc/php/8.3/cli/conf.d
+PHP config_file path : /etc/php/8.3/cli
+
+Install Directory: .
+Command: cp -f ./etc/logrotate.d/atatus-php-collector /etc/logrotate.d/
+Success
+Command: cp -f ./etc/logrotate.d/atatus-php-agent /etc/logrotate.d/
+Success
+Command: mkdir -p /etc/atatus
+Success
+Command: cp -f ./scripts/atatus-php-collector.conf.template /etc/atatus/atatus-php-collector.conf.template
+Success
+Command: cp -f ./usr/bin/atatus-php-collector /usr/bin/
+Success
+Command: mkdir -p /usr/lib/atatus-php/
+Success
+Command: cp -Rf ./usr/lib/atatus-php/atatus.ini.template ./usr/lib/atatus-php/install.sh ./usr/lib/atatus-php/x86_64 /usr/lib/atatus-php/
+Success
+Command: rm -f /usr/lib/php/20230831/atatus.so
+Success
+Command: ln -sf /usr/lib/atatus-php/x86_64/atatus_php_8.3.so /usr/lib/php/20230831/atatus.so
+Success
+Command: mkdir -p /usr/share/doc/atatus-php/
+Success
+Command: cp -Rf ./usr/share/doc/atatus-php/changelog ./usr/share/doc/atatus-php/copyright /usr/share/doc/atatus-php/
+Success
+Command: cp -f ./usr/bin/atatus-php-installer /usr/bin/
+Success
+Coping systemd files...
+Command: cp -f ./scripts/atatus-php-collector-systemd /lib/systemd/system/atatus-php-collector.service
+Success
+Enabling the collector...
+Command: systemctl enable atatus-php-collector
+Success
+Command: systemctl daemon-reload
+Success
+Starting the collector...
+Command: systemctl restart atatus-php-collector
+Success
+Command: chmod +x /usr/bin/atatus-php-installer
+Success
+Command: cp ./usr/lib/atatus-php/atatus.ini.template /etc/php/8.3/cli/conf.d/atatus.ini
+Success
+Command: chmod 644 /etc/php/8.3/cli/conf.d/atatus.ini
+Success
+/etc/php/8.3 matches with config_scan dir
+Skipping apache2 link creation, as the file already exists
+Command: chmod 777 /var/log/atatus
+Success
+Command: chmod 666 /var/log/atatus/agent.log
+Success
+Command: chmod 666 /var/log/atatus/collector.log
+Success
+Command: chmod 666 /var/log/atatus/debug.txt
+Success
+Setting your license key to the agent configuration: 
+Command: sh -c sed -i -e 's/atatus\.license_key = .*/atatus\.license_key = "lic_apm_2e40c261e87e492c9591dc25d6610e3d"/' /etc/php/8.3/cli/conf.d/atatus.ini
+Success
+Setting your app name to the agent configuration: 
+Command: sh -c sed -i -e 's/atatus\.app_name = .*/atatus\.app_name = "in.php-18.4"/' /etc/php/8.3/cli/conf.d/atatus.ini
+Success
+Setting your notify host to the agent configuration: /etc/php/8.3/cli/conf.d/atatus.ini
+Command: sh -c sed -i -e 's/atatus\.collector\.notify_host = .*/atatus\.collector\.notify_host = "apm-rx-in.atatus.com"/' /etc/php/8.3/cli/conf.d/atatus.ini
+Success
+Installed Atatus PHP Agent Successfully
+
+Please restart your web service (nginx/apache/fpm) to complete the installation process.
+

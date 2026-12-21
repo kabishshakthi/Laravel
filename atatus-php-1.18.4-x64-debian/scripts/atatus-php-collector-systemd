@@ -1,0 +1,19 @@
+[Unit]
+Description=Atatus PHP Collector
+After=syslog.target
+
+[Service]
+StartLimitInterval=120
+StartLimitBurst=5
+ExecStart=/usr/bin/atatus-php-collector --foreground --config-file /etc/atatus/atatus-php-collector.conf
+ExecReload=/bin/kill -HUP $MAINPID
+PIDFile=/var/run/atatus-php-collector.pid
+Restart=always
+RestartSec=20
+RestartForceExitStatus=SIGPIPE
+Type=simple
+
+[Install]
+WantedBy=multi-user.target
+
+

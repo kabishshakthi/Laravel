@@ -1,0 +1,10 @@
+/var/log/atatus/collector.log {
+    maxsize 50M
+    rotate 10
+    daily
+    missingok
+    notifempty
+    sharedscripts
+    copytruncate
+    compress
+}

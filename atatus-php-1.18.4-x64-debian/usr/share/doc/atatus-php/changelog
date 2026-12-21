@@ -1,0 +1,296 @@
+Atatus PHP Agent Changelog
+
+1.18.4
+
+* Added atatus.analytics.mask_request_headers and atatus.analytics.mask_response_headers to mask header values in API Analytics.
+* Masked Authorization, Proxy-Authorization, Cookie, Set-Cookie, X-Api-Key, X-CSRF-Token and X-XSRF-Token header values by default.
+* Installer sets the collector host from ATATUS_SERVER_URL or ATATUS_REGION.
+* Improved installer error handling in Docker.
+* Collector sends API Analytics to the regional host for in and eu.
+* Fixed collector log levels: debug no longer logs full payloads, and verbose_all works again.
+
+-- Thu, 17 December 2026
+
+1.18.1
+
+* Fixed Symfony route naming to stop using deprecated Request::get().
+* Fixed Symfony exception handler to ignore NotFoundHttpException.
+* Updated collector dependencies and Go runtime for security fixes.
+
+-- Wed, 18 November 2026
+
+1.18.0
+
+* Added support for PHP 8.5.
+
+-- Tue, 16 June 2026
+
+1.17.2
+
+* Added support for E_DEPRECATED, E_USER_DEPRECATED errors.
+
+-- Mon, 18 Aug 2025
+
+1.17.1
+
+* Added support for request_path, request_method, request_domain functions.
+* Fixed issue in PHP composer vulnerability monitoring.
+
+-- Tue, 17 June 2025
+
+1.17.0
+
+* Added PHP 8.4 support.
+* Added support for PHP vulnerability and catalog monitoring.
+* Added API to set status code.
+* Fixed issue in Symfony exception handling.
+
+-- Thu, 20 Feb 2025
+
+1.16.0
+
+* Fixed postgres and mysqli for php8.3
+
+-- Fri, 5 Jul 2024
+
+1.15.2
+
+* Added Laravel Octane support.
+* Added automatic exception capturing support for Magento.
+* Added set background transaction API.
+
+-- Thu, 30 May 2024
+
+1.15.1
+
+* Added support for PHP 8.3
+* Added support for mongodb and dont auto start configuration.
+* Updated collector configuration.
+
+-- Tue, 23 Jan 2024
+
+1.15.0
+
+* Added support for PHP 8.2.
+
+-- Tue, 14 Mar 2023
+
+1.14.0
+
+* Added support for Analytics based on settings.
+* Added new APIs - atatus_set_user, atatus_set_company, atatus_set_request_body, atatus_set_response_body.
+* Fixed PHP 5.6 issue, where it breaks in certain cases.
+* Fixed sending huge payload in Analytics.
+
+-- Wed, 23 Feb 2022
+
+1.13.0
+
+* Added wordpress hooks, plugins and themes support.
+* Updated Guzzle support.
+* Added PHP 8.1 support.
+* Removed PHP 5.4 support.
+
+-- Mon, 24 Jan 2022
+
+1.12.0
+
+* Added analytics support.
+* Added set user API support.
+* Added predis support.
+
+-- Wed, 21 July 2021
+
+1.11.0
+
+* Added support for ARM 64.
+* Fixed curl issue in PHP 8.
+
+-- Tue, 11 May 2021
+
+1.10.3
+
+* Added support for PHP 8.
+* Added support for Laravel 8 exception handling.
+
+-- Fri, 5 Feb 2021
+
+1.10.2
+
+* Added support for oracle database.
+* Fixed auto-identification of Framework in certain cases.
+* Support ignore transactions and rename external requests from front end.
+
+-- Thu, 17 Sept 2020
+
+1.10.1
+
+* Added support for prioritizing web transactions more than background transactions in traces.
+* Fixed capturing host Id correctly in docker images with restricted access.
+
+-- Thu, 14 May 2020
+
+1.10.0
+
+* Added support for percentile.
+* Added support for custom metrics.
+* Added support for Aerospike.
+
+-- Sat, 18 April 2020
+
+1.9.0
+
+* Added support for PHP 7.4.
+* Added support for Drupal 7.
+* Added support for Predis < 1.0.
+* Improved performance optimization.
+
+-- Wed, 26 February 2020
+
+1.8.0
+
+* Fixed Magento MySQL table name issue.
+* Identified correct client IP address for reverse proxies.
+
+-- Wed, 23 October 2019
+
+1.7.0
+
+* Added support for custom data in exceptions and http errors.
+* Fixed memory leak in rare circumstances.
+
+-- Mon, 10 June 2019
+
+1.6.1
+
+* Added support for PHP 7.3.
+* Fixed Redhat Glibc issue.
+
+-- Web, 13 March 2019
+
+1.6.0
+
+* Added background transaction support.
+* Added Laravel queue support.
+* Added abstract socket support.
+* Added support for more Redis and Memcached functionalities.
+* Handled all error types.
+* Increased layer capturing limit.
+
+ -- Mon, 25 February 2019
+
+1.5.0:
+
+ * Added support for license key and app name.
+ * Added support for predis.
+ * Added support for custom data.
+ * Added error support in PHP 5
+ * Fixed issue in long traces
+
+ -- Sun, 9 December 2018
+
+1.4.0:
+
+ * Support for container ID.
+ * Automatic instrumentation of error handler.
+ * Fixed file descriptor inheritance during collector startup.
+
+ -- Wed, 21 November 2018
+
+1.3.1:
+
+ * Added PHP 7.2 Redhat support.
+ * Fixed an issue in Magento
+ * Added custom data in the trace.
+
+ -- Fri, 7 September 2018
+
+1.3.0:
+
+ * Added PHP 5.6 support.
+ * Added Host information.
+
+ -- Fri, 6 April 2018
+
+1.0.2:
+
+ * Added Musl support.
+ * Added Proxy support.
+ * Added Postgres Trace support.
+ * Fixed IP address issue.
+
+ -- Mon, 8 January 2018
+
+1.0.1:
+
+ * Fixed Laravel POST issue.
+
+ -- Thu, 28 December 2017
+
+1.0.0:
+
+ * Added trace support.
+ * Added HTTP failures support.
+
+ -- Sat, 23 December 2017
+
+0.7.0:
+
+ * Added Magento 1 and 2 support.
+ * Added CodeIgniter 2 and 3 support.
+
+ -- Wed, 15 November 2017
+
+0.6.1:
+
+ * Added SOAP support.
+ * Fixed Zend naming issue.
+
+ -- Thu, 2 November 2017
+
+0.6.0:
+
+ * Added ZTS support for Debian platforms.
+
+ -- Sun, 24 September 2017
+
+0.5.0:
+
+ * Added Magento2 support.
+
+ -- Tue, 05 September 2017
+
+
+0.4.0:
+
+ * Fixed Laravel redirect issue.
+ * Fixed POST transaction name.
+
+ -- Mon, 21 August 2017
+
+
+0.3.0:
+
+ * Added support for Drupal
+ * Fixed remote service host name issue.
+
+ -- Thur, 27 July 2017
+
+
+0.2.0:
+
+ * Added support for Symfony 2 and Zend 3 frameworks
+ * Added support for Cake 3 error tracking
+ * Added support for MongoDB
+ * Fixed log messages.
+
+ -- Wed, 28 June 2017
+
+
+ 0.1.0:
+
+ * Initial release.
+ * Added support for Laravel 5
+ * Added support for databases: MySQL, Postgres, Redis and Memcache.
+
+  -- Wed, 14 June 2017

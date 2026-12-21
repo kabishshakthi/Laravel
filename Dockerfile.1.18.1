@@ -1,0 +1,56 @@
+FROM php:8.3-fpm
+
+# Install system dependencies
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    git \
+    curl \
+    unzip \
+    zip \
+    libpng-dev \
+    libonig-dev \
+    libxml2-dev \
+    libzip-dev \
+    sqlite3 \
+    libsqlite3-dev \
+    && docker-php-ext-install pdo_mysql pdo_sqlite mbstring exif pcntl bcmath gd zip \
+    && rm -rf /var/lib/apt/lists/*
+
+# Install Composer
+COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
+
+WORKDIR /var/www/html
+
+# Copy application files
+COPY . .
+
+# Install PHP dependencies
+RUN composer install --no-interaction --prefer-dist --optimize-autoloader
+
+# Set permissions for Laravel
+RUN chown -R www-data:www-data storage bootstrap/cache
+
+# Configure SQLite database so the container runs self-contained
+ENV DB_CONNECTION=sqlite
+ENV DB_DATABASE=/var/www/html/database/database.sqlite
+RUN if [ -f .env ]; then \
+      sed -i 's/\r$//' .env && \
+      sed -i 's|^DB_CONNECTION=.*|DB_CONNECTION=sqlite|' .env && \
+      sed -i 's|^DB_DATABASE=.*|DB_DATABASE=/var/www/html/database/database.sqlite|' .env; \
+    fi \
+    && touch /var/www/html/database/database.sqlite \
+    && chown www-data:www-data /var/www/html/database/database.sqlite \
+    && php artisan config:clear \
+    && php artisan migrate --force
+
+# Install Atatus PHP Agent 1.18.1
+ARG ATATUS_APP_NAME="laravel2_10-docker-1.18.1"
+RUN curl -sSL https://s3.amazonaws.com/atatus-artifacts/atatus-php/downloads/atatus-php-1.18.1-x64-debian.tar.gz -o /tmp/atatus-php.tar.gz \
+    && mkdir -p /tmp/atatus-php \
+    && tar -xzf /tmp/atatus-php.tar.gz -C /tmp/atatus-php --strip-components=1 \
+    && cd /tmp/atatus-php \
+    && ATATUS_APP_NAME="${ATATUS_APP_NAME}" ./install.sh \
+    && rm -rf /tmp/atatus-php /tmp/atatus-php.tar.gz
+
+EXPOSE 8000
+
+CMD ["sh", "-c", "if [ -n \"$ATATUS_LICENSE_KEY\" ]; then sed -i \"s|^atatus.license_key.*|atatus.license_key = \\\"$ATATUS_LICENSE_KEY\\\"|\" /usr/local/etc/php/conf.d/atatus.ini; fi && atatus-php-collector --config=/etc/atatus/atatus-php-collector.yml >/var/log/atatus/collector.log 2>&1 & php artisan serve --host=0.0.0.0 --port=8000"]
